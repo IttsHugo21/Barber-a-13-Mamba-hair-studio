@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamba Hair Studio | Barbería Zaragoza Actur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --gold: #c5a059;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--darker);
+            color: var(--light);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .oswald {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .gold-text { color: var(--gold); }
+        .gold-bg { background-color: var(--gold); }
+        .gold-border { border-color: var(--gold); }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--darker);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background-color: #d4b47a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: var(--dark);
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+        }
+
+        /* Cookie Banner */
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #1a1a1a;
+            border-top: 2px solid var(--gold);
+            z-index: 2000;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold gold-text oswald">MAMBA <span class="text-white">HAIR STUDIO</span></div>
+            <div class="hidden md:flex space-x-8 oswald tracking-widest text-sm">
+                <a href="#inicio" class="hover:text-[#c5a059] transition">Inicio</a>
+                <a href="#servicios" class="hover:text-[#c5a059] transition">Servicios</a>
+                <a href="#contacto" class="hover:text-[#c5a059] transition">Contacto</a>
+            </div>
+            <a href="tel:681356599" class="btn-primary px-5 py-2 rounded text-xs uppercase tracking-tighter">Reservar Cita</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section text-center px-4">
+        <div class="max-w-3xl">
+            <div class="flex justify-center mb-6">
+                <div class="w-20 h-1 gold-bg"></div>
+            </div>
+            <h1 class="text-5xl md:text-7xl mb-4 font-bold tracking-tighter">Estilo & Precisión</h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-300">Tu barbería de confianza en Zaragoza Actur.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://booksy.com" target="_blank" class="btn-primary px-8 py-4 rounded uppercase text-sm tracking-widest">Reserva Online</a>
+                <a href="#servicios" class="border border-white hover:bg-white hover:text-black px-8 py-4 rounded transition uppercase text-sm tracking-widest">Ver Servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / Info Quick Bar -->
+    <div class="bg-zinc-900 border-y border-zinc-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div>
+                <div class="text-3xl gold-text font-bold mb-1">4.9/5</div>
+                <div class="text-xs uppercase text-gray-400 tracking-widest">Valoración Google (57 reseñas)</div>
+            </div>
+            <div>
+                <div class="text-3xl gold-text font-bold mb-1">Actur</div>
+                <div class="text-xs uppercase text-gray-400 tracking-widest">Zaragoza, C. de Alberto Duce, 13</div>
+            </div>
+            <div>
+                <div class="text-3xl gold-text font-bold mb-1">Premium</div>
+                <div class="text-xs uppercase text-gray-400 tracking-widest">Productos de alta gama</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Nuestros Servicios</h2>
+                <div class="w-24 h-1 gold-bg mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="service-card p-8 rounded-lg text-center">
+                    <i class="fa-solid fa-scissors text-4xl gold-text mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Corte Mamba</h3>
+                    <p class="text-gray-400 mb-6">Corte clásico o moderno personalizado según tu fisionomía.</p>
+                    <span class="gold-text font-bold text-2xl">Desde 15€</span>
+                </div>
+                <div class="service-card p-8 rounded-lg text-center">
+                    <i class="fa-solid fa-razor text-4xl gold-text mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Arreglo de Barba</h3>
+                    <p class="text-gray-400 mb-6">Perfilado, hidratación y ritual de toalla caliente.</p>
+                    <span class="gold-text font-bold text-2xl">Desde 10€</span>
+                </div>
+                <div class="service-card p-8 rounded-lg text-center">
+                    <i class="fa-solid fa-user-tie text-4xl gold-text mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Mamba VIP</h3>
+                    <p class="text-gray-400 mb-6">Combinado de corte + barba con tratamiento exfoliante.</p>
+                    <span class="gold-text font-bold text-2xl">22€</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contacto" class="py-20 bg-zinc-900 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-bold mb-8">Visítanos en el Actur</h2>
+                <ul class="space-y-6 text-lg">
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-location-dot gold-text mt-1 mr-4"></i>
+                        <span>C. de Alberto Duce, 13, 50018 Zaragoza</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-phone gold-text mt-1 mr-4"></i>
+                        <span>681 35 65 99</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-clock gold-text mt-1 mr-4"></i>
+                        <div>
+                            <p class="font-bold mb-1">Horario:</p>
+                            <p class="text-gray-400 text-sm">Lunes - Viernes: 10:00 - 20:00</p>
+                            <p class="text-gray-400 text-sm">Sábados: 09:00 - 14:00</p>
+                            <p class="text-gray-400 text-sm">Domingos: Cerrado</p>
+                        </div>
+                    </li>
+                </ul>
+                <div class="mt-10">
+                    <a href="https://www.google.com/maps/dir//C.+de+Alberto+Duce,+13,+50018+Zaragoza/" class="btn-primary inline-block px-8 py-3 rounded">Cómo llegar</a>
+                </div>
+            </div>
+            <div class="rounded-lg overflow-hidden border-2 border-zinc-800 h-96">
+                <!-- Mapa real mediante iframe -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2980.893049103859!2d-0.8906371!3d41.6739987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5915998a4a5b6f%3A0x6336e9c4021286b7!2sMAMBA%20HAIR%20STUDIO%20%7C%20BARBER%C3%8DA%20ZARAGOZA%20ACTUR!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-zinc-800 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-2xl font-bold gold-text oswald mb-6 text-center">MAMBA HAIR STUDIO</div>
+            <div class="flex justify-center space-x-6 mb-8 text-gray-400">
+                <a href="#" class="hover:text-[#c5a059]"><i class="fa-brands fa-instagram text-2xl"></i></a>
+                <a href="#" class="hover:text-[#c5a059]"><i class="fa-brands fa-facebook text-2xl"></i></a>
+                <a href="#" class="hover:text-[#c5a059]"><i class="fa-brands fa-whatsapp text-2xl"></i></a>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 text-xs text-gray-500 uppercase tracking-widest">
+                <a href="#" onclick="openModal('aviso')" class="hover:text-white transition cursor-pointer">Aviso Legal</a>
+                <a href="#" onclick="openModal('privacidad')" class="hover:text-white transition cursor-pointer">Privacidad</a>
+                <a href="#" onclick="openModal('cookies')" class="hover:text-white transition cursor-pointer">Cookies</a>
+            </div>
+            <p class="mt-8 text-zinc-600 text-sm">© 2024 Mamba Hair Studio. Diseñado para el éxito.</p>
+        </div>
+    </footer>
+
+    <!-- MODALES LEGALES -->
+    
+    <!-- Aviso Legal -->
+    <div id="modal-aviso" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl gold-text">Aviso Legal</h2>
+                <button onclick="closeModals()" class="text-3xl">&times;</button>
+            </div>
+            <div class="text-gray-300 text-sm space-y-4">
+                <p><strong>1. Datos identificativos:</strong> En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos: el titular de dominio web es Mamba Hair Studio (en adelante Mamba Hair Studio), con domicilio a estos efectos en C. de Alberto Duce, 13, 50018 Zaragoza.</p>
+                <p><strong>2. Usuarios:</strong> El acceso y/o uso de este portal de Mamba Hair Studio atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas.</p>
+                <p><strong>3. Uso del portal:</strong> Esta web proporciona el acceso a multitud de informaciones, servicios o datos en Internet pertenecientes a Mamba Hair Studio. El USUARIO asume la responsabilidad del uso del portal.</p>
+                <p><strong>4. Propiedad Intelectual:</strong> Mamba Hair Studio es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Política de Privacidad -->
+    <div id="modal-privacidad" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl gold-text">Política de Privacidad</h2>
+                <button onclick="closeModals()" class="text-3xl">&times;</button>
+            </div>
+            <div class="text-gray-300 text-sm space-y-4">
+                <p><strong>Responsable:</strong> Mamba Hair Studio</p>
+                <p><strong>Finalidad:</strong> Gestión de citas, consultas y envío de información comercial en caso de consentimiento explícito.</p>
+                <p><strong>Legitimación:</strong> Consentimiento del interesado o ejecución de un contrato.</p>
+                <p><strong>Derechos:</strong> Tiene derecho a acceder, rectificar y suprimir los datos, así como otros derechos, como se explica en la información adicional que puede solicitar en nuestro establecimiento.</p>
+                <p>Cumplimos estrictamente con el RGPD (Reglamento General de Protección de Datos) y la LOPDGDD para garantizar la seguridad de sus datos personales en Zaragoza.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Política de Cookies -->
+    <div id="modal-cookies" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl gold-text">Política de Cookies</h2>
+                <button onclick="closeModals()" class="text-3xl">&times;</button>
+            </div>
+            <div class="text-gray-300 text-sm space-y-4">
+                <p>Este sitio web utiliza cookies propias y de terceros para mejorar la experiencia de navegación del usuario. Las cookies son pequeños archivos de texto que se almacenan en su navegador.</p>
+                <p><strong>Tipos de cookies que usamos:</strong></p>
+                <ul class="list-disc ml-6">
+                    <li><strong>Técnicas:</strong> Necesarias para el funcionamiento de la web.</li>
+                    <li><strong>Analíticas:</strong> Para medir el tráfico y uso de la web (Google Analytics).</li>
+                    <li><strong>De Personalización:</strong> Para recordar sus preferencias (idioma, etc.).</li>
+                </ul>
+                <p>Puede configurar su navegador para bloquear o eliminar las cookies, aunque esto podría afectar al funcionamiento de la web.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner de Cookies (Primera Capa) -->
+    <div id="cookie-banner" class="p-4 md:p-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-sm text-gray-300">
+                Utilizamos cookies propias y de terceros para mejorar nuestros servicios. Al continuar navegando, consideramos que acepta su uso. 
+                Puede consultar nuestra <a href="#" onclick="openModal('cookies')" class="underline gold-text">Política de Cookies</a>.
+            </p>
+            <div class="flex gap-4">
+                <button onclick="acceptCookies()" class="btn-primary px-6 py-2 rounded text-sm">Aceptar</button>
+                <button onclick="acceptCookies()" class="bg-zinc-800 px-6 py-2 rounded text-sm">Configurar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de Modales
+        function openModal(id) {
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+            const modal = document.getElementById('modal-' + id);
+            if (modal) modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                closeModals();
+            }
+        }
+
+        // Gestión de Cookies
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+
+        window.onload = function() {
+            if (!localStorage.getItem('cookiesAccepted')) {
+                document.getElementById('cookie-banner').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
